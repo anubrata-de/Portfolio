@@ -167,6 +167,28 @@
       "isNew": false
     },
     {
+      "repo": "chest-xray-disease-classification",
+      "slug": "chest-xray-classification",
+      "title": "Chest X-Ray Disease Classification",
+      "tagline": "DLGenAI NPPE 1 (Kaggle)",
+      "summary": "Classifies chest X-rays into 20 long-tailed classes with a pretrained DenseNet-121, a class-balanced sampler, a focal plus expected-cost loss, and a decision rule derived from the competition's asymmetric metric.",
+      "category": "Machine learning",
+      "tags": [
+        "Python",
+        "PyTorch",
+        "Computer vision",
+        "DenseNet"
+      ],
+      "featured": false,
+      "url": "https://github.com/anubrata-de/chest-xray-disease-classification",
+      "homepage": "",
+      "language": "Jupyter Notebook",
+      "updated": "2026-12-04T01:54:42Z",
+      "highlights": [],
+      "firstSeen": null,
+      "isNew": false
+    },
+    {
       "repo": "log-parsing-bgl-hdfs",
       "slug": "log-parsing-bgl-hdfs",
       "title": "Log parsing on Loghub BGL and HDFS",
@@ -194,28 +216,6 @@
       ],
       "firstSeen": "2026-11-25",
       "isNew": true
-    },
-    {
-      "repo": "chest-xray-disease-classification",
-      "slug": "chest-xray-classification",
-      "title": "Chest X-Ray Disease Classification",
-      "tagline": "DLGenAI NPPE 1 (Kaggle)",
-      "summary": "Classifies chest X-rays by finding despite heavy class imbalance, comparing DenseNet-121, EfficientNet-V2-S and ViT-B/16 backbones with a class-balanced sampler and focal loss.",
-      "category": "Machine learning",
-      "tags": [
-        "Python",
-        "PyTorch",
-        "Computer vision",
-        "DenseNet"
-      ],
-      "featured": false,
-      "url": "https://github.com/anubrata-de/chest-xray-disease-classification",
-      "homepage": "",
-      "language": "Jupyter Notebook",
-      "updated": "2026-11-11T09:04:31Z",
-      "highlights": [],
-      "firstSeen": null,
-      "isNew": false
     },
     {
       "repo": "cinema-audience-forecasting",
