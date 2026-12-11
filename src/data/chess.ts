@@ -14,6 +14,9 @@ export type ChessMode = {
   /** The highest rating ever reached in this time control. */
   best: number;
   bestOn: string | null;
+  /** Unix time the best was reached; the sync uses it to find the game. */
+  bestAt?: number | null;
+  /** The game that reached the best rating, from the monthly archive. */
   bestGame: string | null;
   lastPlayed: string | null;
   win: number;

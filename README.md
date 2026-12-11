@@ -77,7 +77,7 @@ The About page's chess section and the "Chess: … rapid" tile on the home page 
 
 1. `scripts/sync-chess.mjs` reads the public chess.com API for `anubratade` (no key needed) and keeps, for rapid, blitz and bullet, the current rating, the best rating ever with its date and game, and the win / draw / loss record. It also keeps the best puzzle rating, the best Puzzle Rush score and daily chess.
 2. `.github/workflows/sync-chess.yml` runs it twice a day (07:07 and 19:07 in India), whenever the sync itself changes, and on demand from the **Actions** tab. The file only changes after new games, so a quiet day makes no commit; a changed file is committed and Vercel redeploys.
-3. If chess.com is down the old numbers stay and the run still passes with a warning. A best rating set within two weeks of the latest game gets a "new best!" note.
+3. Each best rating links to the game that reached it, found in the monthly game archive (the game that ended at the best's exact time with that rating after it). The stats feed's own "best game" link is often the wrong game, so it isn't used. If chess.com is down the old numbers stay and the run still passes with a warning. A best rating set within two weeks of the latest game gets a "new best!" note.
 
 To follow a different account, change the username at the top of the script.
 

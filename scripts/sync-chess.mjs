@@ -11,6 +11,14 @@
  * the best puzzle rating, the best Puzzle Rush score and daily chess, for anything
  * that wants them.
  *
+ * The game behind each best rating comes from the monthly game archive
+ *   https://api.chess.com/pub/player/<username>/games/<yyyy>/<mm>
+ * not from the stats response: its "best.game" link is unreliable (often the game
+ * before the best, or one from days or weeks earlier). The right game is the one
+ * that ended at the best rating's exact time with that rating after it. A best
+ * rating that hasn't changed keeps the game found before, so the archive is only
+ * read when there's a new best.
+ *
  * The file only changes when a rating or record changes, so a day without games
  * makes no commit. If chess.com can't be reached the old file is kept and the run
  * still passes (with a warning), because a short outage there is not worth a
@@ -36,6 +44,7 @@ export const MODES = [
   { key: "blitz", name: "Blitz", field: "chess_blitz", clock: "3 to 9 min" },
   { key: "bullet", name: "Bullet", field: "chess_bullet", clock: "Under 3 min" },
 ];
+const DAILY = { key: "daily", name: "Daily", field: "chess_daily", clock: "Days per move" };
 
 class NotFound extends Error {}
 
@@ -55,15 +64,17 @@ export function modeFrom(raw, meta) {
   // chess.com only reports a best rating once enough games are played
   const best = Math.max(rating(raw?.best?.rating) ?? current, current);
   const bestIsCurrent = best === current && rating(raw?.best?.rating) !== best;
-  const game = typeof raw?.best?.game === "string" && raw.best.game.startsWith("https://www.chess.com/") ? raw.best.game : null;
+  const bestAt = (bestIsCurrent ? raw?.last?.date : raw?.best?.date) ?? null;
   return {
     key: meta.key,
     name: meta.name,
     clock: meta.clock,
     current,
     best,
-    bestOn: bestIsCurrent ? isoDay(raw?.last?.date) : isoDay(raw?.best?.date),
-    bestGame: bestIsCurrent ? null : game,
+    bestOn: isoDay(bestAt),
+    // unix time the best was reached; used to find its game in the archive
+    bestAt: Number.isFinite(bestAt) ? bestAt : null,
+    bestGame: null,
     lastPlayed: isoDay(raw?.last?.date),
     win: count(raw?.record?.win),
     draw: count(raw?.record?.draw),
@@ -74,7 +85,7 @@ export function modeFrom(raw, meta) {
 /** The whole file, from the two API responses. */
 export function buildStats(username, profile, stats) {
   const modes = MODES.map((m) => modeFrom(stats?.[m.field], m)).filter(Boolean);
-  const daily = modeFrom(stats?.chess_daily, { key: "daily", name: "Daily", clock: "Days per move" });
+  const daily = modeFrom(stats?.[DAILY.field], DAILY);
   const played = [...modes, daily].map((m) => m?.lastPlayed).filter(Boolean).sort();
   return {
     username,
@@ -89,6 +100,64 @@ export function buildStats(username, profile, stats) {
       : null,
     puzzleRush: count(stats?.puzzle_rush?.best?.score) || null,
   };
+}
+
+const GAME_URL = /^https:\/\/www\.chess\.com\/game\/(live|daily)\/\d+$/;
+
+/**
+ * The game in a month's archive that took `username` to `best` rating in this
+ * time control: the one that ended at `bestAt` with that rating after it. If no
+ * game ended at that exact second, the closest game within a day that left the
+ * same rating. Otherwise null, so the site shows no link rather than a wrong one.
+ */
+export function findBestGame(games, username, timeClass, best, bestAt) {
+  if (!Array.isArray(games) || !Number.isFinite(bestAt)) return null;
+  const name = username.toLowerCase();
+  const hits = [];
+  for (const g of games) {
+    if (g?.time_class !== timeClass || g?.rules !== "chess" || g?.rated === false) continue;
+    const side = [g.white, g.black].find((p) => String(p?.username ?? "").toLowerCase() === name);
+    if (!side || side.rating !== best || typeof g.url !== "string" || !GAME_URL.test(g.url)) continue;
+    hits.push({ url: g.url, gap: Math.abs(g.end_time - bestAt) });
+  }
+  hits.sort((a, b) => a.gap - b.gap);
+  return hits[0] && hits[0].gap <= 86400 ? hits[0].url : null;
+}
+
+/** The archive months (yyyy/mm) that could hold a game ending at `at`. */
+export function monthsAround(at) {
+  const months = new Set();
+  for (const t of [at, at - 86400, at + 86400]) {
+    const d = new Date(t * 1000);
+    months.add(`${d.getUTCFullYear()}/${String(d.getUTCMonth() + 1).padStart(2, "0")}`);
+  }
+  return [...months];
+}
+
+/**
+ * Fills in bestGame for each time control. A best that hasn't changed since the
+ * last run keeps its game; a new one is looked up with `readMonth(yyyy/mm)`.
+ */
+export async function addBestGames(stats, previous, readMonth) {
+  const before = new Map([...(previous?.modes ?? []), previous?.daily].filter(Boolean).map((m) => [m.key, m]));
+  for (const mode of [...stats.modes, stats.daily].filter(Boolean)) {
+    const old = before.get(mode.key);
+    if (old?.bestGame && old.best === mode.best && old.bestAt === mode.bestAt) {
+      mode.bestGame = old.bestGame;
+      continue;
+    }
+    if (!mode.bestAt) continue;
+    for (const month of monthsAround(mode.bestAt)) {
+      try {
+        const archive = await readMonth(month);
+        mode.bestGame = findBestGame(archive?.games, stats.username, mode.key, mode.best, mode.bestAt);
+      } catch (err) {
+        console.log(`::warning::Could not read the ${month} games (${err.message}); no link for the best ${mode.name.toLowerCase()} game this time.`);
+      }
+      if (mode.bestGame) break;
+    }
+  }
+  return stats;
 }
 
 async function getJson(url) {
@@ -127,14 +196,22 @@ async function main() {
     return;
   }
 
-  const text = `${JSON.stringify(next, null, 2)}\n`;
   const before = await readFile(OUT, "utf8").catch(() => "");
+  let previous = null;
+  try {
+    previous = JSON.parse(before);
+  } catch {}
+  await addBestGames(next, previous, (month) => getJson(`${API}/games/${month}`));
+
+  const text = `${JSON.stringify(next, null, 2)}\n`;
   if (before === text) {
     console.log("Chess ratings unchanged.");
     return;
   }
   await writeFile(OUT, text);
-  for (const m of next.modes) console.log(`${m.name}: ${m.current} (best ${m.best}), ${m.win}W ${m.draw}D ${m.loss}L`);
+  for (const m of next.modes) {
+    console.log(`${m.name}: ${m.current} (best ${m.best}, ${m.bestGame ?? "game not found"}), ${m.win}W ${m.draw}D ${m.loss}L`);
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
