@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { Suspense, type CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/data/site";
@@ -13,6 +13,7 @@ import { Notes } from "@/components/home/Notes";
 import { HeroScene } from "@/components/doodles/HeroScene";
 import { Arrow, Petal, TileDoodle } from "@/components/doodles/Doodles";
 import { ScreenSketch } from "@/components/projects/ScreenSketch";
+import { LiveRapidLabel } from "@/components/about/LiveChess";
 
 // The layout's "%s | Anubrata De" template skips the page in its own segment, so set it in full.
 export const metadata: Metadata = {
@@ -132,7 +133,15 @@ export default function Home() {
               {tiles.map((t, i) => (
                 <li key={t.label} className="tile" style={{ "--tilt": `${i % 2 ? 2 : -2}deg` } as CSSProperties}>
                   <TileDoodle name={t.doodle} className="tile__doodle" />
-                  <span>{t.label}</span>
+                  <span>
+                    {"live" in t ? (
+                      <Suspense fallback={t.label}>
+                        <LiveRapidLabel />
+                      </Suspense>
+                    ) : (
+                      t.label
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>

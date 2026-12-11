@@ -71,15 +71,17 @@ Repos with the block are shown exactly as the block says.
 
 Extra write-up for a project page (steps, highlights) lives in `src/data/projects.ts`, keyed by slug. It's optional.
 
-## Chess ratings update themselves from chess.com
+## Chess ratings are live from chess.com
 
-The About page's chess section and the "Chess: … rapid" tile on the home page read `src/data/chess-stats.json`.
+The About page's chess section and the "Chess: … rapid" tile on the home page show the ratings chess.com has right now. chess.com refreshes its public data every few seconds, and the site reads it on each visit, so the numbers are at most about 30 seconds behind.
 
-1. `scripts/sync-chess.mjs` reads the public chess.com API for `anubratade` (no key needed) and keeps, for rapid, blitz and bullet, the current rating, the best rating ever with its date and game, and the win / draw / loss record. It also keeps the best puzzle rating, the best Puzzle Rush score and daily chess.
-2. `.github/workflows/sync-chess.yml` runs it twice a day (07:07 and 19:07 in India), whenever the sync itself changes, and on demand from the **Actions** tab. The file only changes after new games, so a quiet day makes no commit; a changed file is committed and Vercel redeploys.
-3. Each best rating links to the game that reached it, found in the monthly game archive (the game that ended at the best's exact time with that rating after it). The stats feed's own "best game" link is often the wrong game, so it isn't used. If chess.com is down the old numbers stay and the run still passes with a warning. A best rating set within two weeks of the latest game gets a "new best!" note.
+- **Live numbers**: `src/data/chess-live.ts` reads the public chess.com API (no key needed) while the page is served. One read is shared by every visitor for up to 30 seconds, so a busy moment makes one request, not hundreds. The pages never wait for it: they show the snapshot at once and the live numbers replace it as they arrive. If chess.com is slow (over 4 seconds) or down, the snapshot stays.
+- **Snapshot**: `src/data/chess-stats.json`, rewritten twice a day (07:07 and 19:07 in India) by `scripts/sync-chess.mjs` from `.github/workflows/sync-chess.yml`. A quiet day changes nothing and commits nothing.
+- **What's kept**: for rapid, blitz and bullet, the current rating, the best rating ever with its date and game, and the win / draw / loss record; also the best puzzle rating, the best Puzzle Rush score and daily chess. Both paths shape the data with `src/lib/chess-core.mjs`.
+- **Best games**: each best rating links to the game that reached it, found in the monthly game archive (the game that ended at the best's exact time with that rating after it). The stats feed's own "best game" link is often the wrong game, so it isn't used. A best's game is looked up once and then kept.
+- A best rating set within two weeks of the latest game gets a "new best!" note.
 
-To follow a different account, change the username at the top of the script.
+To follow a different account, change the username at the top of `scripts/sync-chess.mjs` and run the workflow once.
 
 ## Editing content
 
@@ -92,7 +94,7 @@ Everything else lives in `src/data/`:
 | `journey.ts` | Roles and milestones (the About page's story arcs) and languages |
 | `projects.ts` | Optional extra detail for project pages (steps, highlights), keyed by slug |
 | `github-projects.json` | Generated from GitHub. Don't edit by hand |
-| `chess-stats.json` | Generated from chess.com. Don't edit by hand |
+| `chess-stats.json` | Chess snapshot, generated from chess.com. Don't edit by hand |
 | `skills.ts` | Toolkit |
 
 Each project's screen sketch is in `src/components/projects/ScreenSketch.tsx`, keyed by the project's `slug`. A project without its own sketch gets a generic one for its category.

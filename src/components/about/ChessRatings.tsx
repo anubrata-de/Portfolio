@@ -1,5 +1,15 @@
 import { TileDoodle } from "@/components/doodles/Doodles";
-import { chess, formatCount, formatDay, formatMonth, gamesOf, isFreshBest, totalGames, type ChessMode } from "@/data/chess";
+import {
+  formatChecked,
+  formatCount,
+  formatDay,
+  formatMonth,
+  gamesOf,
+  isFreshBest,
+  totalGamesOf,
+  type ChessMode,
+  type ChessStats,
+} from "@/data/chess";
 
 const doodleFor = { rapid: "stopwatch", blitz: "spark", bullet: "bullet" } as const;
 
@@ -33,22 +43,23 @@ function Record({ mode }: { mode: ChessMode }) {
   );
 }
 
-export function ChessStats() {
+/** The About page's chess section, for live numbers or the snapshot. */
+export function ChessRatings({ stats: chess }: { stats: ChessStats }) {
   if (chess.modes.length === 0) return null;
   return (
     <section className="project__section" aria-labelledby="chess-title">
       <h2 id="chess-title" className="project__h2">
-        Chess ratings <span className="h2-note">synced from chess.com every day</span>
+        Chess ratings <span className="h2-note">live from chess.com</span>
       </h2>
       <p className="ratings__lead">
-        {formatCount(totalGames)} rated games of {chess.modes.map((m) => m.name.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")}
+        {formatCount(totalGamesOf(chess))} rated games of {chess.modes.map((m) => m.name.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")}
         {chess.joined ? ` since ${formatMonth(chess.joined)}` : ""}.
       </p>
 
       <ul className="ratings">
         {chess.modes.map((m) => {
           const doodle = doodleFor[m.key as keyof typeof doodleFor] ?? "pawn";
-          const fresh = isFreshBest(m);
+          const fresh = isFreshBest(m, chess.asOf);
           return (
             <li key={m.key} className="rating">
               <h3 className="rating__name">
@@ -104,7 +115,13 @@ export function ChessStats() {
           My chess.com profile
         </a>
       </div>
-      {chess.asOf && <p className="ratings__asof">Ratings as of {formatDay(chess.asOf)}.</p>}
+      <p className="ratings__asof">
+        {chess.checkedAt
+          ? `Checked on chess.com at ${formatChecked(chess.checkedAt)} (India time).`
+          : chess.asOf
+            ? `Ratings as of ${formatDay(chess.asOf)}.`
+            : null}
+      </p>
     </section>
   );
 }

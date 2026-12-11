@@ -1,6 +1,7 @@
-# Rewrites src/data/chess-stats.json from the public chess.com API. When a rating
-# or record has changed it's committed, which makes Vercel redeploy the site with
-# the new numbers. A day without games changes nothing and commits nothing.
+# Rewrites src/data/chess-stats.json from the public chess.com API. The site reads
+# chess.com live on every visit; this file is the snapshot it shows while those
+# numbers load and if chess.com is down, so twice a day is plenty. A change is
+# committed (Vercel redeploys); a day without games commits nothing.
 name: Sync chess ratings
 
 on:
@@ -14,6 +15,7 @@ on:
     branches: [main]
     paths:
       - scripts/sync-chess.mjs
+      - src/lib/chess-core.mjs
       - .github/workflows/sync-chess.yml
 
 permissions:

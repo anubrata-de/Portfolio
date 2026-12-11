@@ -1,12 +1,15 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/data/site";
 import { toolkit } from "@/data/skills";
 import { episodes } from "@/data/home";
 import { achievements, arcs, languages, volunteering } from "@/data/journey";
+import { chess } from "@/data/chess";
 import { Episode } from "@/components/ui/Episode";
 import { FAQ } from "@/components/about/FAQ";
-import { ChessStats } from "@/components/about/ChessStats";
+import { ChessRatings } from "@/components/about/ChessRatings";
+import { LiveChessRatings } from "@/components/about/LiveChess";
 import { Ring, TileDoodle } from "@/components/doodles/Doodles";
 import { BunnyBuddy } from "@/components/doodles/Buddies";
 
@@ -159,7 +162,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <ChessStats />
+      {/* the snapshot shows at once; live numbers from chess.com replace it as they arrive */}
+      <Suspense fallback={<ChessRatings stats={chess} />}>
+        <LiveChessRatings />
+      </Suspense>
 
       <section className="project__section" aria-labelledby="habits-title">
         <h2 id="habits-title" className="project__h2">

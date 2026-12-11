@@ -46,7 +46,8 @@ export const beliefs = [
 export const tiles = [
   { label: "From West Bengal", doodle: "tram" },
   { label: "Learning Japanese, slowly", doodle: "kana" },
-  { label: rapid ? `Chess: ${rapid.current} rapid` : "Chess on chess.com", doodle: "pawn" },
+  // `live` swaps in the current rating on each visit; the label is the snapshot shown first
+  { label: rapid ? `Chess: ${rapid.current} rapid` : "Chess on chess.com", doodle: "pawn", live: "rapid" },
   { label: "2nd, India College Chess Championship", doodle: "pawn" },
   { label: "Ex-Secretary, Nilgiri House", doodle: "badge" },
   { label: "Night owl", doodle: "moon" },
