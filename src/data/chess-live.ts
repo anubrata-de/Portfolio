@@ -37,7 +37,8 @@ async function bestGameFor(timeClass: string, best: number, bestAt: number): Pro
     }
     if (url) break;
   }
-  cacheLife(url ? "max" : "minutes");
+  if (url) cacheLife("max");
+  else cacheLife("minutes");
   return url;
 }
 
@@ -67,7 +68,9 @@ export async function getLiveChessStats(): Promise<ChessStats | null> {
   } catch {
     // chess.com is down or slow: the page keeps the snapshot
   }
-  // short-lived, so it's read at request time rather than baked into the page
-  cacheLife(result ? { stale: 30, revalidate: 10, expire: 30 } : { stale: 30, revalidate: 5, expire: 10 });
+  // short-lived, so it's read at request time rather than baked into the page;
+  // a failed read is retried sooner
+  if (result) cacheLife({ stale: 30, revalidate: 10, expire: 30 });
+  else cacheLife({ stale: 30, revalidate: 5, expire: 10 });
   return result;
 }
