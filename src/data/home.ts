@@ -2,6 +2,8 @@
  * Words on the home page. Edit freely: every section reads from here.
  */
 
+import { rapid } from "./chess";
+
 /** Section labels: a romaji word with its English meaning. */
 export const episodes = {
   hello: { jp: "Konnichiwa", en: "hello" },
@@ -44,7 +46,7 @@ export const beliefs = [
 export const tiles = [
   { label: "From West Bengal", doodle: "tram" },
   { label: "Learning Japanese, slowly", doodle: "kana" },
-  { label: "Chess: 1670 rapid", doodle: "pawn" },
+  { label: rapid ? `Chess: ${rapid.current} rapid` : "Chess on chess.com", doodle: "pawn" },
   { label: "2nd, India College Chess Championship", doodle: "pawn" },
   { label: "Ex-Secretary, Nilgiri House", doodle: "badge" },
   { label: "Night owl", doodle: "moon" },

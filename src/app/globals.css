@@ -1755,6 +1755,236 @@ textarea {
   font-size: 0.9375rem;
 }
 
+/* chess ratings: one card per time control, numbers from chess.com */
+.ratings__lead {
+  max-width: 60ch;
+  margin: -10px 0 24px;
+  color: var(--ink-2);
+}
+
+.ratings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rating {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.rating__name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px dashed var(--grid-strong);
+  font-size: 1.2rem;
+}
+
+.rating__doodle {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  color: var(--ink);
+}
+
+.rating__clock {
+  margin-left: auto;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.rating__numbers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 14px;
+}
+
+.rating__numbers dt {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.rating__numbers dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.rating__now dd {
+  font-size: clamp(2.1rem, 15cqi, 3.1rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.rating__best dd:first-of-type {
+  font-size: clamp(1.45rem, 8.5cqi, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.rating__fresh {
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--shu-text);
+  font-family: var(--hand);
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+  transform: rotate(-6deg) translateY(-0.2em);
+}
+
+.rating__when {
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.record {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+/* won in ink, drawn in grey, lost in screentone: readable without colour */
+.record__bar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+}
+
+.record__part {
+  min-width: 4px;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+}
+
+.record__bar .record__part:first-child {
+  border-radius: 5px 2px 2px 5px;
+}
+
+.record__bar .record__part:last-child {
+  border-radius: 2px 5px 5px 2px;
+}
+
+.record__part--win {
+  background: var(--ink);
+}
+
+.record__part--draw {
+  background: #e7ebf2;
+}
+
+.record__part--loss {
+  background-color: var(--card);
+  background-image: radial-gradient(circle, var(--ink) 0.9px, transparent 1.2px);
+  background-size: 5px 5px;
+}
+
+.record__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.record__key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.record__swatch {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+}
+
+.record__total {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.ratings__more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: 24px;
+}
+
+.ratings__extra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ratings__extra strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.ratings__extra-doodle {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  color: var(--ink);
+}
+
+.ratings__more .button {
+  margin-left: auto;
+}
+
+.ratings__asof {
+  margin-top: 14px;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 760px) {
+  .ratings {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .rating {
+    padding: 18px 18px 20px;
+  }
+
+  .rating__name {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ratings__more .button {
+    margin-left: 0;
+  }
+}
+
 .about__end {
   display: flex;
   flex-wrap: wrap;

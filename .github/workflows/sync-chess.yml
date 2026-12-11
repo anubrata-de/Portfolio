@@ -1,0 +1,49 @@
+# Rewrites src/data/chess-stats.json from the public chess.com API. When a rating
+# or record has changed it's committed, which makes Vercel redeploy the site with
+# the new numbers. A day without games changes nothing and commits nothing.
+name: Sync chess ratings
+
+on:
+  schedule:
+    # twice a day (07:07 and 19:07 in India), 20 minutes after the project sync
+    - cron: "37 1 * * *"
+    - cron: "37 13 * * *"
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+  push:
+    # when the sync itself changes, run it straight away
+    branches: [main]
+    paths:
+      - scripts/sync-chess.mjs
+      - .github/workflows/sync-chess.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-chess
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read the ratings from chess.com
+        run: node scripts/sync-chess.mjs
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/chess-stats.json
+          git commit -m "Sync chess ratings from chess.com"
+          # the project sync may have pushed in the meantime; it never touches this file
+          git pull --rebase --quiet
+          git push

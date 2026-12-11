@@ -1,0 +1,65 @@
+{
+  "username": "anubratade",
+  "profile": "https://www.chess.com/member/anubratade",
+  "joined": "2024-04-16",
+  "asOf": "2026-12-11",
+  "modes": [
+    {
+      "key": "rapid",
+      "name": "Rapid",
+      "clock": "10 min or more",
+      "current": 2002,
+      "best": 2010,
+      "bestOn": "2026-12-11",
+      "bestGame": "https://www.chess.com/game/live/189318711170",
+      "lastPlayed": "2026-12-11",
+      "win": 1186,
+      "draw": 131,
+      "loss": 1004
+    },
+    {
+      "key": "blitz",
+      "name": "Blitz",
+      "clock": "3 to 9 min",
+      "current": 1305,
+      "best": 1481,
+      "bestOn": "2026-09-11",
+      "bestGame": "https://www.chess.com/game/live/174083307734",
+      "lastPlayed": "2026-12-06",
+      "win": 1610,
+      "draw": 149,
+      "loss": 1478
+    },
+    {
+      "key": "bullet",
+      "name": "Bullet",
+      "clock": "Under 3 min",
+      "current": 1200,
+      "best": 1378,
+      "bestOn": "2025-11-28",
+      "bestGame": "https://www.chess.com/game/live/144468410496",
+      "lastPlayed": "2026-12-07",
+      "win": 2176,
+      "draw": 152,
+      "loss": 2081
+    }
+  ],
+  "daily": {
+    "key": "daily",
+    "name": "Daily",
+    "clock": "Days per move",
+    "current": 1090,
+    "best": 1090,
+    "bestOn": "2026-08-09",
+    "bestGame": "https://www.chess.com/game/daily/726417729",
+    "lastPlayed": "2026-08-09",
+    "win": 26,
+    "draw": 1,
+    "loss": 7
+  },
+  "puzzles": {
+    "best": 1884,
+    "bestOn": "2026-06-25"
+  },
+  "puzzleRush": 53
+}

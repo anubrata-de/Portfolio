@@ -98,6 +98,30 @@ const tileDoodles = {
       <path d="M11 34 C 11 29, 15 27, 20 27 C 25 27, 29 29, 29 34 Z" {...ink} fill="#1d1b22" />
     </>
   ),
+  stopwatch: (
+    <>
+      <circle cx="20" cy="22" r="12.5" {...ink} fill="#d6e6ff" />
+      <path d="M17 5 H23 M20 5 V9.5 M30 11 L 32.5 8.5" {...ink} />
+      <path d="M20 22 L 20 15 M20 22 L 25 25" {...ink} strokeWidth={2} />
+      <circle cx="20" cy="22" r="1.4" fill="currentColor" />
+    </>
+  ),
+  bullet: (
+    <>
+      <path d="M15 14 H26 C 32 14, 36 17, 37 20 C 36 23, 32 26, 26 26 H15 Z" {...ink} fill="#ffc5d5" />
+      <path d="M15 13 V 27" {...ink} />
+      <path d="M3 16 H10 M6 20 H11 M3 24 H10" {...ink} strokeWidth={1.8} />
+    </>
+  ),
+  puzzle: (
+    <>
+      <path
+        d="M8 12 H15 C 14 6, 23 6, 22 12 H29 V 19 C 35 18, 35 27, 29 26 V 33 H8 V 26 C 14 27, 14 18, 8 19 Z"
+        {...ink}
+        fill="#cfe6b4"
+      />
+    </>
+  ),
   gamepad: (
     <>
       <path d="M10 14 H30 C 35 14, 37 20, 37 25 C 37 31, 32 32, 29 28 L 27 25 H13 L 11 28 C 8 32, 3 31, 3 25 C 3 20, 5 14, 10 14 Z" {...ink} />

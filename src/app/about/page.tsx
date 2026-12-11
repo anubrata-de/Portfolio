@@ -6,6 +6,7 @@ import { episodes } from "@/data/home";
 import { achievements, arcs, languages, volunteering } from "@/data/journey";
 import { Episode } from "@/components/ui/Episode";
 import { FAQ } from "@/components/about/FAQ";
+import { ChessStats } from "@/components/about/ChessStats";
 import { Ring, TileDoodle } from "@/components/doodles/Doodles";
 import { BunnyBuddy } from "@/components/doodles/Buddies";
 
@@ -157,6 +158,8 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
+
+      <ChessStats />
 
       <section className="project__section" aria-labelledby="habits-title">
         <h2 id="habits-title" className="project__h2">
