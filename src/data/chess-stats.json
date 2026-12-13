@@ -2,7 +2,7 @@
   "username": "anubratade",
   "profile": "https://www.chess.com/member/anubratade",
   "joined": "2024-04-16",
-  "asOf": "2026-12-12",
+  "asOf": "2026-12-13",
   "modes": [
     {
       "key": "rapid",
@@ -27,10 +27,10 @@
       "bestOn": "2026-09-11",
       "bestAt": 1789113892,
       "bestGame": "https://www.chess.com/game/live/174308772954",
-      "lastPlayed": "2026-12-12",
-      "win": 1622,
+      "lastPlayed": "2026-12-13",
+      "win": 1624,
       "draw": 149,
-      "loss": 1484
+      "loss": 1486
     },
     {
       "key": "bullet",
