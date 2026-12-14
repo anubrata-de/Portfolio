@@ -2,7 +2,7 @@
   "username": "anubratade",
   "profile": "https://www.chess.com/member/anubratade",
   "joined": "2024-04-16",
-  "asOf": "2026-12-13",
+  "asOf": "2026-12-14",
   "modes": [
     {
       "key": "rapid",
@@ -22,15 +22,15 @@
       "key": "blitz",
       "name": "Blitz",
       "clock": "3 to 9 min",
-      "current": 1352,
+      "current": 1329,
       "best": 1481,
       "bestOn": "2026-09-11",
       "bestAt": 1789113892,
       "bestGame": "https://www.chess.com/game/live/174308772954",
-      "lastPlayed": "2026-12-13",
+      "lastPlayed": "2026-12-14",
       "win": 1624,
-      "draw": 149,
-      "loss": 1486
+      "draw": 150,
+      "loss": 1489
     },
     {
       "key": "bullet",
