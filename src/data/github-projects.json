@@ -167,6 +167,26 @@
       "isNew": false
     },
     {
+      "repo": "SE-SEP2026-Team-090",
+      "slug": "se-sep2026-team-090",
+      "title": "SE-SEP2026-Team-090",
+      "tagline": "",
+      "summary": "Student Mentoring & Career Support Platform.",
+      "category": "Full-stack apps",
+      "tags": [
+        "TypeScript",
+        "FastAPI"
+      ],
+      "featured": false,
+      "url": "https://github.com/anubrata-de/SE-SEP2026-Team-090",
+      "homepage": "https://mentor-connect-sigma.vercel.app",
+      "language": "TypeScript",
+      "updated": "2026-12-18T00:32:39Z",
+      "highlights": [],
+      "firstSeen": "2026-12-18",
+      "isNew": true
+    },
+    {
       "repo": "chest-xray-disease-classification",
       "slug": "chest-xray-classification",
       "title": "Chest X-Ray Disease Classification",
