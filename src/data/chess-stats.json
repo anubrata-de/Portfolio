@@ -22,15 +22,15 @@
       "key": "blitz",
       "name": "Blitz",
       "clock": "3 to 9 min",
-      "current": 1365,
+      "current": 1351,
       "best": 1481,
       "bestOn": "2026-09-11",
       "bestAt": 1789113892,
       "bestGame": "https://www.chess.com/game/live/174308772954",
       "lastPlayed": "2026-12-20",
-      "win": 1646,
-      "draw": 154,
-      "loss": 1506
+      "win": 1652,
+      "draw": 156,
+      "loss": 1514
     },
     {
       "key": "bullet",
