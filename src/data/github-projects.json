@@ -215,7 +215,7 @@
         "The parsed output is in the form the anomaly detection stage needs: 7,940 labelled HDFS block sequences and an event count matrix, and BGL lines with event ids and alert labels. A streaming script handles the full logs for the next stage."
       ],
       "firstSeen": "2026-11-25",
-      "isNew": true
+      "isNew": false
     },
     {
       "repo": "cinema-audience-forecasting",
