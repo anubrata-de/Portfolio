@@ -28,23 +28,23 @@
       "bestAt": 1789113892,
       "bestGame": "https://www.chess.com/game/live/174308772954",
       "lastPlayed": "2027-01-02",
-      "win": 1686,
-      "draw": 161,
-      "loss": 1547
+      "win": 1690,
+      "draw": 163,
+      "loss": 1551
     },
     {
       "key": "bullet",
       "name": "Bullet",
       "clock": "Under 3 min",
-      "current": 1202,
+      "current": 1136,
       "best": 1378,
       "bestOn": "2025-11-28",
       "bestAt": 1764305317,
       "bestGame": "https://www.chess.com/game/live/146049569098",
       "lastPlayed": "2027-01-02",
-      "win": 2181,
-      "draw": 152,
-      "loss": 2086
+      "win": 2193,
+      "draw": 155,
+      "loss": 2106
     }
   ],
   "daily": {
